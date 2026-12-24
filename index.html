@@ -43,7 +43,7 @@
       --swiper-theme-color: #0a8f45;
       --primary-color: #0a8f45;
       --dark-color: #0b6b36;
-      --dark-green: #0f3d2e; /* 제목·메뉴 글자색 (이름은 기존 참조 유지용) */
+      --dark-green: #0f3d2e; /* 제목, 메뉴 글자색 (이름은 기존 참조 유지용) */
       --radius-card: clamp(12px, 1vw, 18px);
       --shadow-card: 0 6px 20px rgba(15, 61, 46, 0.08);
       --bg-soft: #f5faf7;
@@ -223,7 +223,7 @@
       align-items: center;
     }
 
-    /* 팀 마크 · 성과 배지 · 연구실 로고 띠 */
+    /* 팀 마크, 성과 배지, 연구실 로고 띠 */
     .home .hero-mark {
       height: clamp(70px, 13vh, 130px);
       width: auto;
@@ -302,7 +302,7 @@
 
     .about-content {
       display: flex;
-      flex-direction: row; /* .max-w-container 의 column 을 덮어써 글·사진을 나란히 */
+      flex-direction: row; /* .max-w-container 의 column 을 덮어써 글, 사진을 나란히 */
       padding: 0 clamp(60px, 5.5vw, 100px); /* 왼쪽 아이콘 막대와 겹치지 않게 */
       align-items: center;
       justify-content: space-between;
@@ -358,7 +358,7 @@
     }
     .about-actions { display: flex; flex-wrap: wrap; gap: 0 12px; }
 
-    /* 연구실 · 팀 이력 (TDP Table 1 과 같은 내용) */
+    /* 연구실, 팀 이력 (TDP Table 1 과 같은 내용) */
     .track-record {
       margin: clamp(8px, 1.4vh, 16px) 0 clamp(4px, 0.8vh, 10px);
       border-top: 1px solid #e6edf5;
@@ -517,7 +517,7 @@
       grid-template-columns: 1.75fr 1fr 1fr;
       gap: clamp(14px, 1.6vw, 28px);
       width: 100%;
-      max-width: min(calc(100vw - 2 * clamp(90px, 7vw, 130px)), 1500px); /* 좌측 아이콘 막대 · 우측 점 메뉴 피하기 */
+      max-width: min(calc(100vw - 2 * clamp(90px, 7vw, 130px)), 1500px); /* 좌측 아이콘 막대, 우측 점 메뉴 피하기 */
     }
     .robot-card {
       background: #fff;
@@ -862,7 +862,7 @@
     
     .github-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: clamp(16px, 1.5vw, 32px);
     }
     
@@ -1424,7 +1424,7 @@
     }
 
     /* =======================
-       공통 마감: 카드 · 버튼 · 각주 · 모바일 점 메뉴
+       공통 마감: 카드, 버튼, 각주, 모바일 점 메뉴
        ======================= */
     .robot-card, .repo-card, .team-member, .about-slider {
       border-radius: var(--radius-card);
@@ -1495,8 +1495,8 @@
         <h1>Inha-United@Soccer</h1>
         <p class="hero-sub">A newly founded RoboCup Soccer team from Inha University (2025).</p>
         <div class="hero-badges">
-          <span><i class="fas fa-trophy"></i> 8th Place · 2026 World Humanoid Robot Games</span>
-          <span><i class="fas fa-trophy"></i> 9th Place Overall · RoboCup 2026 Incheon</span>
+          <span><i class="fas fa-trophy"></i> 8th Place, 2026 World Humanoid Robot Games</span>
+          <span><i class="fas fa-trophy"></i> 9th Place Overall, RoboCup 2026 Incheon</span>
         </div>
         <a class="hero-btn" href="#about">Learn More</a>
       </div>
@@ -1574,7 +1574,7 @@
           <h3>Striker</h3>
           <p>Aligns with the ball using vision, then dribbles, passes, or shoots. Positions are chosen from a cost map that includes shooting success rates.</p>
           <div class="robot-chips">
-            <span>Dribble · Pass · Shoot</span><span>Cost-map positioning</span>
+            <span>Dribble, Pass, Shoot</span><span>Cost-map positioning</span>
           </div>
         </article>
 
@@ -1586,7 +1586,7 @@
           <h3>Goalkeeper</h3>
           <p>Runs its own Behavior Tree to block and clear incoming balls, and shares its state with teammates over the network.</p>
           <div class="robot-chips">
-            <span>Block · Clear</span><span>Team communication</span>
+            <span>Block, Clear</span><span>Team communication</span>
           </div>
         </article>
 
@@ -1608,7 +1608,7 @@
                 <div class="team-member">
                   <img src="https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=uN8XRMQAAAAJ&citpid=3" alt="Inwook Shim" />
                   <h3>Inwook Shim</h3>
-                  <p>Professor · RCV Lab</p>
+                  <p>Professor, RCV Lab</p>
                   <div class="social-icons">
                     <a href="https://github.com/inugi00" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
                     <a href="mailto:iwshim@inha.ac.kr" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
@@ -1622,7 +1622,7 @@
                 <div class="team-member">
                   <img src="https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=W5MOKWIAAAAJ&citpid=2" alt="Younggun Cho" />
                   <h3>Younggun Cho</h3>
-                  <p>Professor · SPARO Lab</p>
+                  <p>Professor, SPARO Lab</p>
                   <div class="social-icons">
                     <a href="https://github.com/youngguncho" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
                     <a href="mailto:yg.cho@inha.ac.kr" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
@@ -1636,7 +1636,7 @@
                 <div class="team-member">
                   <img src="https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=1lbPybMAAAAJ&citpid=3" alt="Junwoo Jang" />
                   <h3>Junwoo Jang</h3>
-                  <p>Professor · ARTEMIS Lab</p>
+                  <p>Professor, ARTEMIS Lab</p>
                   <div class="social-icons">
                     <a href="https://github.com/Artemis-inha" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
                     <a href="mailto:junwoo@inha.ac.kr" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
@@ -1650,7 +1650,7 @@
                 <div class="team-member">
                   <img src="https://media.licdn.com/dms/image/v2/D5603AQGrAIBlHg5KCQ/profile-displayphoto-shrink_200_200/B56ZV7n8KJGUAY-/0/1741535822803?e=2147483647&v=beta&t=K1kG55kvd55i8zy0tO0tqMIQgItrRwUywE8A7AIqLvI" alt="Woojin Ahn" />
                   <h3>Woojin Ahn</h3>
-                  <p>Professor · RILS Lab</p>
+                  <p>Professor, RILS Lab</p>
                   <div class="social-icons">
                     <a href="https://github.com/wjahn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
                     <a href="mailto:wjahn@inha.ac.kr" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
@@ -1677,7 +1677,7 @@
                 <div class="team-member">
                   <img src="img/sjw.jpg" alt="Jaeyuk Seung" />
                   <h3>Jaeyuk Seung</h3>
-                  <p>Undergraduate · Team Leader</p>
+                  <p>Undergraduate, Team Leader</p>
                   <div class="social-icons">
                     <a href="https://github.com/JaeWook-S" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
                     <a href="mailto:jaewook8175@naver.com" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
@@ -1788,62 +1788,80 @@
     
     <!-- GitHub Repositories -->
     <section class="section" data-anchor="github">
-      <h1>Open-Source Software</h1>
-      <p class="desc">Open-source projects and data that our humanoid soccer system builds on.</p>
+      <h1>Team Code</h1>
+      <p class="desc">Repositories developed and maintained by Inha-United Soccer.</p>
       <div class="github-container">
         <div class="github-grid">
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fab fa-github"></i>
-              <h3>robocup_demo</h3>
+              <i class="fas fa-futbol"></i>
+              <h3>INHA-Soccer</h3>
             </div>
-            <p>Booster Robotics RoboCup demo, the base framework of our K1 soccer system.</p>
-            <a href="https://github.com/BoosterRobotics/robocup_demo" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Repository</a>
+            <p>Main K1 match software in ROS 2: vision, localization, behavior, and team communication.</p>
+            <a href="https://github.com/Inha-united-soccer/INHA-Soccer" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
           </div>
 
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fab fa-github"></i>
-              <h3>ultralytics</h3>
+              <i class="fas fa-brain"></i>
+              <h3>INHA-RL</h3>
             </div>
-            <p>YOLOv8 detector, trained to find the ball, robots, goalposts, and field markers.</p>
-            <a href="https://github.com/ultralytics/ultralytics" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Repository</a>
+            <p>Reinforcement learning for walking and ball kicking, built on HTWK Gym.</p>
+            <a href="https://github.com/Inha-united-soccer/INHA-RL" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
           </div>
 
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fab fa-github"></i>
-              <h3>TensorRT</h3>
+              <i class="fas fa-walking"></i>
+              <h3>INHA-WAlk</h3>
             </div>
-            <p>Real-time inference engine for running our detector on the onboard GPU.</p>
-            <a href="https://github.com/NVIDIA/TensorRT" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Repository</a>
+            <p>Isaac Lab training tasks for K1 motion tracking, built on Booster Train.</p>
+            <a href="https://github.com/Inha-united-soccer/INHA-WAlk" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
           </div>
 
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fab fa-github"></i>
-              <h3>BehaviorTree.CPP</h3>
+              <i class="fas fa-route"></i>
+              <h3>Position-Walk-Policy</h3>
             </div>
-            <p>Behavior Tree library behind our striker, defender, and goalkeeper strategies.</p>
-            <a href="https://github.com/BehaviorTree/BehaviorTree.CPP" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Repository</a>
+            <p>MJLab training for the position walk policy of the K1.</p>
+            <a href="https://github.com/Inha-united-soccer/Position-Walk-Policy" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
           </div>
 
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fab fa-github"></i>
-              <h3>TORSO_21_dataset</h3>
+              <i class="fas fa-arrow-up"></i>
+              <h3>INHA-Recovery-Motion</h3>
             </div>
-            <p>Public RoboCup soccer vision dataset used to train our detector.</p>
-            <a href="https://github.com/bit-bots/TORSO_21_dataset" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Repository</a>
+            <p>MJLab training for fast get-up from front and back falls.</p>
+            <a href="https://github.com/Inha-united-soccer/INHA-Recovery-Motion" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
           </div>
 
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fab fa-github"></i>
-              <h3>booster_train</h3>
+              <i class="fas fa-robot"></i>
+              <h3>Motion-Deploy</h3>
             </div>
-            <p>Reinforcement learning codebase we plan to build on to improve walking.</p>
-            <a href="https://github.com/BoosterRobotics/booster_train" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Repository</a>
+            <p>Runs trained policies in MuJoCo and on the real robot, built on Booster Deploy.</p>
+            <a href="https://github.com/Inha-united-soccer/Motion-Deploy" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
+          </div>
+
+          <div class="repo-card">
+            <div class="repo-header">
+              <i class="fas fa-cube"></i>
+              <h3>Simulator</h3>
+            </div>
+            <p>INHA Studio, a local simulator for full K1 matches with 2D and 3D views and replays.</p>
+            <a href="https://github.com/Inha-united-soccer/Simulator" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
+          </div>
+
+          <div class="repo-card">
+            <div class="repo-header">
+              <i class="fas fa-desktop"></i>
+              <h3>INHA-GUI</h3>
+            </div>
+            <p>Web control center for operating K1 robots and reviewing match recordings.</p>
+            <a href="https://github.com/Inha-united-soccer/INHA-GUI" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
           </div>
         </div>
         <a href="https://github.com/orgs/Inha-united-soccer/repositories" target="_blank" rel="noopener noreferrer" class="github-more-btn"><i class="fab fa-github"></i> Inha-United Soccer on GitHub <i class="fas fa-arrow-right"></i></a>
@@ -1855,7 +1873,7 @@
 
       <div class="max-w-container">
         <p class="desc">
-          Inha-United qualification video and robot skills on Booster K1 · <a href="https://www.youtube.com/@Inha-United_Soccer" target="_blank" rel="noopener noreferrer">YouTube</a>
+          Inha-United qualification video and robot skills on Booster K1, on <a href="https://www.youtube.com/@Inha-United_Soccer" target="_blank" rel="noopener noreferrer">YouTube</a>
         </p>
 
         <!-- Swiper Media Slider -->

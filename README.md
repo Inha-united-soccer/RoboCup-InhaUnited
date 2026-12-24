@@ -13,7 +13,7 @@ img/
   labs/    연구실 로고 (색 · 흰색)
   robots/  로봇 사진
   media/   영상 미리보기 이미지
-  *.jpg    팀원 사진 · 단체 사진 (soccer_team.jpg = 첫 화면 배경)
+  *.jpg    팀원 사진 · 단체 사진 (hero_bg.jpg = 첫 화면 배경)
 video/     로봇 영상
 ```
 

@@ -40,14 +40,16 @@
        ========================================= */
     :root {
       --vh: 1vh;
-      --swiper-theme-color: #0a8f45;
-      --primary-color: #0a8f45;
-      --dark-color: #0b6b36;
-      --dark-green: #0f3d2e; /* 제목, 메뉴 글자색 (이름은 기존 참조 유지용) */
+      --swiper-theme-color: #00afec;
+      --brand-color: #00afec;   /* 팀 대표색: 배경, 테두리, 아이콘 */
+      --primary-color: #007aa8; /* 글씨, 링크용 (대표색은 흰 배경에서 대비가 부족함) */
+      --dark-color: #005f86;
+      --title-color: #0b3347;   /* 제목, 메뉴 글자색 */
+      --bg-button: linear-gradient(135deg, #0095cc 0%, #006e99 100%);
       --radius-card: clamp(12px, 1vw, 18px);
-      --shadow-card: 0 6px 20px rgba(15, 61, 46, 0.08);
-      --bg-soft: #f5faf7;
-      --bg-gradient-header: linear-gradient(to bottom, #c4efd5 0%, #dcf6e6 100%);
+      --shadow-card: 0 6px 20px rgba(11, 51, 71, 0.08);
+      --bg-soft: #f2fbfe;
+      --bg-gradient-header: linear-gradient(to bottom, #bfebfa 0%, #dbf4fc 100%);
     }
     
     * {
@@ -82,9 +84,9 @@
       z-index: 100;
     }
     header .logo-title { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 700; color: #000; }
-    header .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--dark-green); }
+    header .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--title-color); }
     header .brand img { height: clamp(30px, 4.6vh, 42px); width: auto; }
-    nav a { margin-left: clamp(15px, 2vw, 25px); color: var(--dark-green); font-size: clamp(1rem, 1.5vw, 1.5rem); font-weight: 500; }
+    nav a { margin-left: clamp(15px, 2vw, 25px); color: var(--title-color); font-size: clamp(1rem, 1.5vw, 1.5rem); font-weight: 500; }
     nav a:hover { color: var(--primary-color); }
 
     .menu-toggle { display: none; }
@@ -98,9 +100,9 @@
         display: flex; align-items: center; justify-content: center;
         position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
         width: 44px; height: 44px; border: 0; border-radius: 10px;
-        background: transparent; color: var(--dark-green); font-size: 1.3rem; cursor: pointer;
+        background: transparent; color: var(--title-color); font-size: 1.3rem; cursor: pointer;
       }
-      .menu-toggle:active { background: rgba(11, 107, 54, 0.08); }
+      .menu-toggle:active { background: rgba(0, 95, 134, 0.08); }
       body.menu-open nav {
         display: flex; flex-direction: column;
         position: absolute; top: 100%; left: 0; right: 0;
@@ -147,7 +149,7 @@
     .section h1 {
       font-size: clamp(1.6rem, 2.5vw, 3.2rem);
       font-weight: 700;
-      color: var(--dark-green);
+      color: var(--title-color);
       margin-bottom: clamp(10px, 2vw, 30px); 
       margin-top: 0;
     }
@@ -177,7 +179,7 @@
       right: 0;
       bottom: 0;
       background:
-        linear-gradient(180deg, rgba(4, 32, 20, 0.66) 0%, rgba(4, 32, 20, 0.8) 100%),
+        linear-gradient(180deg, rgba(0, 66, 92, 0.62) 0%, rgba(0, 28, 42, 0.82) 100%),
         url('img/hero_bg.jpg');
       background-size: cover;
       background-position: center 55%;
@@ -201,7 +203,7 @@
 
     .home .hero-btn {
       display: inline-block;
-      background-color: var(--primary-color);
+      background: var(--bg-button);
       color: white;
       border: none;
       border-radius: clamp(6px, 1vw, 8px);
@@ -210,10 +212,10 @@
       font-weight: 600;
       cursor: pointer;
       transition: 0.3s;
-      box-shadow: 0 4px 15px rgba(10, 143, 69, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 175, 236, 0.3);
     }
     .home .hero-btn:hover { 
-      background-color: var(--dark-color); 
+      background: var(--dark-color); 
       transform: translateY(-2px);
     }
     
@@ -320,7 +322,7 @@
     }
     .about-text h1 {
       font-size: clamp(1.6rem, 2.5vw, 3.2rem) !important;
-      color: var(--dark-green);
+      color: var(--title-color);
       margin-bottom: clamp(10px, 2vh, 25px) !important;
       text-align: left !important;
     }
@@ -339,19 +341,19 @@
       gap: 8px;
       margin-top: clamp(10px, 1.5vh, 20px);
       padding: clamp(8px, 1.2vh, 14px) clamp(16px, 2vw, 28px);
-      background: var(--primary-color);
+      background: var(--bg-button);
       color: #fff;
       font-size: clamp(0.75rem, 1.4vh, 1rem);
       font-weight: 600;
       border-radius: 8px;
       text-decoration: none;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 12px rgba(10, 143, 69, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 175, 236, 0.3);
     }
     .tdp-btn:hover {
       background: var(--dark-color);
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(10, 143, 69, 0.4);
+      box-shadow: 0 6px 16px rgba(0, 175, 236, 0.4);
     }
     .tdp-btn i {
       font-size: 1.1em;
@@ -374,7 +376,7 @@
       color: #444;
     }
     .track-record .yr { font-weight: 700; color: var(--primary-color); }
-    .track-record .res { font-weight: 600; color: var(--dark-green); text-align: right; }
+    .track-record .res { font-weight: 600; color: var(--title-color); text-align: right; }
     .track-record li.hl .res { color: #c27c00; }
     .about-text .track-label {
       font-size: clamp(0.7rem, 1.2vh, 0.8rem);
@@ -418,7 +420,7 @@
 
     /* 슬라이더 점(Pagination) 색상 변경 */
     .about-slider .swiper-pagination-bullet-active {
-      background: var(--primary-color);
+      background: var(--brand-color);
     }
 
       /* =========================================
@@ -506,7 +508,7 @@
        Robots Section
        ======================= */
     .robots {
-      background: linear-gradient(to bottom, #ffffff 0%, #f1faf4 100%);
+      background: linear-gradient(to bottom, #ffffff 0%, #e9f8fe 100%);
       padding-top: clamp(60px, 8vh, 80px) !important;
     }
     .robots h1 { margin-bottom: clamp(4px, 1vh, 12px) !important; }
@@ -522,7 +524,7 @@
     .robot-card {
       background: #fff;
       border-radius: clamp(12px, 1vw, 20px);
-      box-shadow: 0 6px 20px rgba(15, 61, 46, 0.08);
+      box-shadow: 0 6px 20px rgba(11, 51, 71, 0.08);
       padding: clamp(14px, 1.4vw, 26px);
       display: flex;
       flex-direction: column;
@@ -532,8 +534,8 @@
       overflow: hidden;
       border-top: 4px solid transparent; /* 강조 카드와 내용 높이를 맞춤 */
     }
-    .robot-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(10, 143, 69, 0.14); }
-    .robot-card.featured { border-top-color: var(--primary-color); }
+    .robot-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 175, 236, 0.14); }
+    .robot-card.featured { border-top-color: var(--brand-color); }
 
     .robot-media {
       display: flex;
@@ -542,7 +544,7 @@
       gap: clamp(10px, 1.5vw, 30px);
       height: clamp(170px, 34vh, 380px);
       margin-bottom: clamp(10px, 1.6vh, 18px);
-      background: radial-gradient(ellipse at 50% 85%, #e3f6ea 0%, rgba(227,246,234,0) 70%);
+      background: radial-gradient(ellipse at 50% 85%, #d9f3fd 0%, rgba(217,243,253,0) 70%);
     }
     .robot-media figure { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
     .robot-media img { max-height: calc(100% - 1.6em); max-width: 100%; width: auto; object-fit: contain; }
@@ -560,12 +562,12 @@
       font-size: clamp(0.65rem, 1.15vh, 0.8rem);
       font-weight: 700;
       color: var(--primary-color);
-      background: rgba(10, 143, 69, 0.08);
+      background: rgba(0, 175, 236, 0.08);
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 6px;
     }
-    .robot-card h3 { font-size: clamp(1rem, 2.2vh, 1.5rem); color: var(--dark-green); margin-bottom: 6px; }
+    .robot-card h3 { font-size: clamp(1rem, 2.2vh, 1.5rem); color: var(--title-color); margin-bottom: 6px; }
     .robot-card p { font-size: clamp(0.74rem, 1.5vh, 0.98rem); color: #555; line-height: 1.55; }
     .robot-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: clamp(8px, 1.2vh, 14px); }
     .robot-chips span {
@@ -605,7 +607,7 @@
     .team h2 {
         font-size: clamp(1.1rem, 2.2vh, 1.8rem);
         margin-bottom: clamp(8px, 1.5vh, 20px);
-        color: var(--dark-green);
+        color: var(--title-color);
         margin-top: clamp(5px, 1vh, 10px);
     }
 
@@ -645,7 +647,7 @@
       height: clamp(50px, 5.5vw, 100px);
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid rgba(10, 143, 69, 0.35);
+      border: 3px solid rgba(0, 175, 236, 0.35);
       margin-bottom: clamp(5px, 1vh, 10px);
     }
     .team-member h3 { font-size: clamp(0.8em, 1vw, 1.2em); font-weight: 600; margin: clamp(2px, 0.3vw, 6px) 0; }
@@ -732,11 +734,11 @@
       -webkit-overflow-scrolling: touch;
       padding-bottom: 10px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(10,143,69,0.15) transparent;
+      scrollbar-color: rgba(0, 175, 236,0.15) transparent;
     }
     .section[data-anchor="research"] .max-w-container::-webkit-scrollbar { width: 3px; }
     .section[data-anchor="research"] .max-w-container::-webkit-scrollbar-track { background: transparent; }
-    .section[data-anchor="research"] .max-w-container::-webkit-scrollbar-thumb { background: rgba(10,143,69,0.15); border-radius: 2px; }
+    .section[data-anchor="research"] .max-w-container::-webkit-scrollbar-thumb { background: rgba(0, 175, 236,0.15); border-radius: 2px; }
 
     /* 연도 헤더 */
     .year-header {
@@ -746,7 +748,7 @@
       font-weight: 700;
       color: var(--primary-color);
       /* 고정 머리말 뒤로 목록 글자가 비치지 않게 흰 바탕을 깐다 */
-      background: linear-gradient(to right, rgba(10,143,69,0.1), rgba(10,143,69,0)), #fff;
+      background: linear-gradient(to right, rgba(0, 175, 236,0.1), rgba(0, 175, 236,0)), #fff;
       padding: clamp(3px, 0.5vh, 6px) clamp(10px, 1.5vh, 16px);
       margin-top: clamp(4px, 0.6vh, 8px);
       margin-bottom: clamp(3px, 0.4vh, 6px);
@@ -772,7 +774,7 @@
       line-height: 1.45;
     }
     .pub-item:hover {
-      background: #f3fbf6;
+      background: #f0fafe;
     }
     
     .pub-number {
@@ -874,13 +876,13 @@
       transition: all 0.3s ease;
       display: flex;
       flex-direction: column;
-      border-left: 3px solid var(--primary-color);
+      border-left: 3px solid var(--brand-color);
       text-align: left;
     }
     
     .repo-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(10, 143, 69, 0.15);
+      box-shadow: 0 8px 24px rgba(0, 175, 236, 0.15);
     }
     
     .repo-header {
@@ -892,7 +894,7 @@
     
     .repo-header i {
       font-size: clamp(1.2rem, 2vh, 1.6rem);
-      color: var(--primary-color);
+      color: var(--brand-color);
     }
     
     .repo-header h3 {
@@ -935,18 +937,18 @@
       gap: 8px;
       margin-top: clamp(15px, 2vh, 25px);
       padding: clamp(10px, 1.5vh, 14px) clamp(20px, 3vw, 32px);
-      background: var(--primary-color);
+      background: var(--bg-button);
       color: #fff !important;
       font-size: clamp(0.8rem, 1.3vh, 1rem);
       font-weight: 600;
       border-radius: 8px;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 12px rgba(10, 143, 69, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 175, 236, 0.3);
     }
     .github-more-btn:hover {
       background: var(--dark-color);
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(10, 143, 69, 0.4);
+      box-shadow: 0 6px 16px rgba(0, 175, 236, 0.4);
     }
     
     @media (max-width: 900px) {
@@ -1030,12 +1032,12 @@
     }
     .media-item img, .media-item:is(.youtube, .video) :is(iframe, video) { border-radius: var(--radius-card); }
 
-    .media-item.video video { display: block; object-fit: cover; background: #0f3d2e; }
+    .media-item.video video { display: block; object-fit: cover; background: #0b3347; }
     .media-caption {
       position: absolute; left: 12px; top: 12px; z-index: 1;
       padding: 4px 12px; border-radius: 999px;
       font-size: 0.85rem; font-weight: 600; color: #fff;
-      background: rgba(4, 32, 20, 0.7); pointer-events: none;
+      background: rgba(0, 28, 42, 0.7); pointer-events: none;
     }
 
     /* [모바일] Media 사이즈 균일화 */
@@ -1084,7 +1086,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(to bottom, #ffffff 0%, #ffffff 60%, #d3f3df 100%);
+      background: linear-gradient(to bottom, #ffffff 0%, #ffffff 60%, #c7edfb 100%);
     }
     
     .contact-container {
@@ -1153,7 +1155,7 @@
     .lab-link img:hover { opacity: 1; transform: scale(1.04); }
     .lab-link span { font-size: clamp(0.8rem, 1vw, 0.95rem); font-weight: 600; color: #6b7a8c; letter-spacing: 0.02em; }
 
-    .footer-info i { color: var(--primary-color); width: 1.4em; }
+    .footer-info i { color: var(--brand-color); width: 1.4em; }
     .footer-info .lead-contact { font-size: 0.95rem; color: #666; }
 
     /* =========================================
@@ -1302,7 +1304,7 @@
     /* 개별 아이콘 색상 — Home 섹션 (어두운 배경) */
     .vertical-float-bar .vfb-icons a[aria-label="GitHub"]   { color: #111; }
     .vertical-float-bar .vfb-icons a[aria-label="YouTube"]  { color: #ff4444; }
-    .vertical-float-bar .vfb-icons a[aria-label="Email"]    { color: #3ddc84; }
+    .vertical-float-bar .vfb-icons a[aria-label="Email"]    { color: #00afec; }
 
     .vertical-float-bar .vfb-icons a:hover {
       transform: scale(1.12);
@@ -1329,7 +1331,7 @@
     /* GitHub: 밝은 배경에서 흰색 배경으로 통일 */
     .vertical-float-bar.dark-mode .vfb-icons a[aria-label="GitHub"]   { color: #111; }
     .vertical-float-bar.dark-mode .vfb-icons a[aria-label="YouTube"]  { color: #e02020; }
-    .vertical-float-bar.dark-mode .vfb-icons a[aria-label="Email"]    { color: #0a8f45; }
+    .vertical-float-bar.dark-mode .vfb-icons a[aria-label="Email"]    { color: #007aa8; }
 
     /* TDP: 밝은 배경에서 검정 아이콘 (GitHub 흰색과 반전) */
     .vertical-float-bar.dark-mode .vfb-icons .tdp-icon {

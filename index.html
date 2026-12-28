@@ -80,7 +80,6 @@
       justify-content: space-between;
       padding: 0 clamp(20px, 4vw, 40px);
       background: var(--bg-gradient-header);
-      backdrop-filter: blur(10px);
       z-index: 100;
     }
     header .logo-title { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 700; color: #000; }
@@ -728,18 +727,13 @@
       width: 100% !important;
       max-width: 90vw !important;
       margin: 0 auto;
-      flex: 1;
-      min-height: 0;
       justify-content: flex-start;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      /* 스크롤은 섹션(.fp-overflow)이 맡는다. 여기에 또 넣으면 두 겹이 되어 중간에 멈춘다 */
+      max-height: none;
+      overflow: visible;
       padding-bottom: 10px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(0, 175, 236,0.15) transparent;
     }
-    .section[data-anchor="research"] .max-w-container::-webkit-scrollbar { width: 3px; }
-    .section[data-anchor="research"] .max-w-container::-webkit-scrollbar-track { background: transparent; }
-    .section[data-anchor="research"] .max-w-container::-webkit-scrollbar-thumb { background: rgba(0, 175, 236,0.15); border-radius: 2px; }
+    .fp-overflow { scrollbar-width: thin; scrollbar-color: rgba(0, 122, 168, 0.35) transparent; }
 
     /* 연도 헤더 */
     .year-header {
@@ -837,9 +831,6 @@
         padding-bottom: 40px !important;
       }
       .section[data-anchor="research"] .max-w-container {
-        max-height: calc(100vh - 120px);
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
         padding-bottom: 30px;
       }
     }
@@ -994,15 +985,30 @@
       position: relative;
     }
 
-    /* 스와이프 투명 오버레이 - 평소에는 클릭 통과, 스와이프 중에만 활성화 */
-    .media-item .swipe-overlay {
-      position: absolute;
-      top: 0; left: 0;
+    /* 유튜브 표지: 누르면 영상으로 바뀐다 (iframe 이 바로 있으면 휠을 가져가 페이지가 멈춘다) */
+    .yt-cover {
+      position: relative;
+      display: block;
       width: 100%;
       height: 100%;
-      z-index: 2;
-      pointer-events: none; /* 클릭/탭을 아래 콘텐츠에 전달 */
+      padding: 0;
+      border: 1px solid #dbe9f0;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
     }
+    .media-item .yt-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; }
+    .yt-cover i {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(3rem, 5vw, 4.4rem);
+      color: #f00;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+      transition: transform 0.2s;
+    }
+    .yt-cover:hover i { transform: translate(-50%, -50%) scale(1.1); }
     
     .media-item img {
       height: 100%;
@@ -1909,14 +1915,10 @@
 
             <!-- YouTube -->
             <div class="swiper-slide media-item youtube">
-              <div class="swipe-overlay"></div>
-              <iframe
-                src="https://www.youtube.com/embed/qVj4WPQJ-TE"
-                title="Inha-United Qualification Video"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
+              <button type="button" class="yt-cover" data-video="qVj4WPQJ-TE" aria-label="Play Inha-United Qualification Video">
+                <img src="img/media/qualification.jpg" alt="Inha-United Qualification Video" draggable="false">
+                <i class="fab fa-youtube" aria-hidden="true"></i>
+              </button>
             </div>
 
             <div class="swiper-slide media-item video">
@@ -1999,6 +2001,21 @@
     const mobileFab = document.querySelector('.mobile-fab');
     const fabHiddenSections = ['team', 'research', 'github', 'media']; // 본문 오른쪽 아래를 가리는 섹션
 
+    // 화면 크기나 확대 비율에 따라 끝까지 내려도 1px 정도가 남는데, fullPage 는 이를 끝이 아니라고 보고
+    // 다음 섹션으로 넘어가지 않는다. 2px 이하로 남으면 끝에 닿은 것으로 알려 준다.
+    const nativeScrollHeight = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollHeight').get;
+    function fixScrollEnd(section) {
+      const box = section.querySelector('.fp-overflow');
+      if (!box || Object.hasOwn(box, 'scrollHeight')) return;
+      Object.defineProperty(box, 'scrollHeight', {
+        get() {
+          const full = nativeScrollHeight.call(box);
+          const reached = Math.ceil(box.offsetHeight + box.scrollTop);
+          return full > reached && full - reached <= 2 ? reached : full;
+        }
+      });
+    }
+
     new fullpage('#fullpage', {
       autoScrolling: true,
       scrollOverflow: true,
@@ -2008,8 +2025,11 @@
       navigation: true,
       showActiveTooltip: true,
       credits: { enabled: false },
-      normalScrollElements: '.swiper',
+      onLeave: function(origin) {
+        if (origin.anchor === 'media') resetYoutube(); // 섹션을 벗어나면 영상을 멈추고 표지로
+      },
       afterLoad: function(origin, destination) {
+        fixScrollEnd(destination.item);
         mobileFab.classList.toggle('is-hidden', fabHiddenSections.includes(destination.anchor));
         if (darkSections.includes(destination.anchor)) {
           floatBar.classList.remove('dark-mode');
@@ -2164,36 +2184,40 @@
       }
     });
 
-    // --- 오버레이 탭 → 영상 컨트롤 활성화 ---
-    document.querySelectorAll('.swipe-overlay').forEach(overlay => {
-      let startX, startY, startTime;
-
-      overlay.addEventListener('touchstart', e => {
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        startTime = Date.now();
+    // --- 슬라이더를 옆으로 넘기는 동안에는 페이지가 움직이지 않게 ---
+    document.querySelectorAll('.swiper').forEach(el => {
+      let x, y, decided;
+      el.addEventListener('touchstart', e => {
+        x = e.touches[0].clientX;
+        y = e.touches[0].clientY;
+        decided = false;
       }, { passive: true });
-
-      overlay.addEventListener('touchend', e => {
-        const dx = Math.abs(e.changedTouches[0].clientX - startX);
-        const dy = Math.abs(e.changedTouches[0].clientY - startY);
-        const dt = Date.now() - startTime;
-
-        // 짧은 탭(이동 적고 300ms 이내)이면 오버레이 숨기고 영상 조작 가능
-        if (dx < 10 && dy < 10 && dt < 300) {
-          overlay.style.display = 'none';
-          // 3초 후 오버레이 복원 (스와이프 다시 가능하게)
-          setTimeout(() => { overlay.style.display = ''; }, 3000);
-        }
+      el.addEventListener('touchmove', e => {
+        const dx = Math.abs(e.touches[0].clientX - x);
+        const dy = Math.abs(e.touches[0].clientY - y);
+        if (decided || Math.max(dx, dy) < 6) return;
+        decided = true;
+        if (dx > dy) fullpage_api.setAllowScrolling(false);
       }, { passive: true });
-
-      // PC: 더블클릭으로 오버레이 해제
-      overlay.addEventListener('dblclick', () => {
-        overlay.style.display = 'none';
-        setTimeout(() => { overlay.style.display = ''; }, 3000);
-      });
+      ['touchend', 'touchcancel'].forEach(type =>
+        el.addEventListener(type, () => fullpage_api.setAllowScrolling(true), { passive: true }));
     });
-  
+
+    // --- 유튜브 표지를 누르면 재생 ---
+    const ytCover = document.querySelector('.yt-cover');
+    ytCover.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube.com/embed/${ytCover.dataset.video}?autoplay=1`;
+      frame.title = 'Inha-United Qualification Video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      frame.allowFullscreen = true;
+      ytCover.replaceWith(frame);
+    });
+    function resetYoutube() {
+      const frame = document.querySelector('.media-item.youtube iframe');
+      if (frame) frame.replaceWith(ytCover);
+    }
+
     // 모바일 메뉴
     const menuToggle = document.querySelector('.menu-toggle');
     const setMenu = (open) => {

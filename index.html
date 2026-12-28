@@ -1848,83 +1848,47 @@
     
     <!-- GitHub Repositories -->
     <section class="section" data-anchor="github">
-      <h1>Team Code</h1>
-      <p class="desc">Repositories developed and maintained by Inha-United Soccer.</p>
+      <h1>RoboCup 2026 Code Release</h1>
+      <p class="desc">Our match code for Booster K1 robots, released as open source.</p>
       <div class="github-container">
         <div class="github-grid">
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fas fa-futbol"></i>
-              <h3>INHA-Soccer</h3>
-            </div>
-            <p>Main K1 match software in ROS 2: vision, localization, behavior, and team communication.</p>
-            <a href="https://github.com/Inha-united-soccer/INHA-Soccer" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
-          </div>
-
-          <div class="repo-card">
-            <div class="repo-header">
               <i class="fas fa-brain"></i>
-              <h3>INHA-RL</h3>
+              <h3>Brain</h3>
             </div>
-            <p>Reinforcement learning for walking and ball kicking, built on HTWK Gym.</p>
-            <a href="https://github.com/Inha-united-soccer/INHA-RL" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
+            <p>Behavior trees, role decisions, localization, planning, set pieces, and team communication.</p>
+            <a href="https://github.com/Inha-united-soccer/RoboCup2026-CodeRelease/tree/main/INHA-Player/src/brain" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Code</a>
           </div>
 
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fas fa-walking"></i>
-              <h3>INHA-WAlk</h3>
+              <i class="fas fa-eye"></i>
+              <h3>Vision</h3>
             </div>
-            <p>Isaac Lab training tasks for K1 motion tracking, built on Booster Train.</p>
-            <a href="https://github.com/Inha-united-soccer/INHA-WAlk" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
+            <p>YOLOv8 detection with TensorRT and 3D position estimation in the robot frame.</p>
+            <a href="https://github.com/Inha-united-soccer/RoboCup2026-CodeRelease/tree/main/INHA-Player/src/vision" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Code</a>
           </div>
 
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fas fa-route"></i>
-              <h3>Position-Walk-Policy</h3>
+              <i class="fas fa-gamepad"></i>
+              <h3>Game Controller</h3>
             </div>
-            <p>MJLab training for the position walk policy of the K1.</p>
-            <a href="https://github.com/Inha-united-soccer/Position-Walk-Policy" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
+            <p>Receives official match state over UDP and publishes it to ROS 2.</p>
+            <a href="https://github.com/Inha-united-soccer/RoboCup2026-CodeRelease/tree/main/INHA-Player/src/game_controller" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Code</a>
           </div>
 
           <div class="repo-card">
             <div class="repo-header">
-              <i class="fas fa-arrow-up"></i>
-              <h3>INHA-Recovery-Motion</h3>
+              <i class="fas fa-futbol"></i>
+              <h3>Soccer Simulation</h3>
             </div>
-            <p>MJLab training for fast get-up from front and back falls.</p>
-            <a href="https://github.com/Inha-united-soccer/INHA-Recovery-Motion" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
-          </div>
-
-          <div class="repo-card">
-            <div class="repo-header">
-              <i class="fas fa-robot"></i>
-              <h3>Motion-Deploy</h3>
-            </div>
-            <p>Runs trained policies in MuJoCo and on the real robot, built on Booster Deploy.</p>
-            <a href="https://github.com/Inha-united-soccer/Motion-Deploy" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
-          </div>
-
-          <div class="repo-card">
-            <div class="repo-header">
-              <i class="fas fa-cube"></i>
-              <h3>Simulator</h3>
-            </div>
-            <p>INHA Studio, a local simulator for full K1 matches with 2D and 3D views and replays.</p>
-            <a href="https://github.com/Inha-united-soccer/Simulator" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
-          </div>
-
-          <div class="repo-card">
-            <div class="repo-header">
-              <i class="fas fa-desktop"></i>
-              <h3>INHA-GUI</h3>
-            </div>
-            <p>Web control center for operating K1 robots and reviewing match recordings.</p>
-            <a href="https://github.com/Inha-united-soccer/INHA-GUI" target="_blank" rel="noopener noreferrer"><i class="fas fa-lock"></i>Private Repository</a>
+            <p>Python simulator for tuning passing and off-the-ball positioning.</p>
+            <a href="https://github.com/Inha-united-soccer/RoboCup2026-CodeRelease/tree/main/INHA-Player/soccer_simulation" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>View Code</a>
           </div>
         </div>
-        <a href="https://github.com/orgs/Inha-united-soccer/repositories" target="_blank" rel="noopener noreferrer" class="github-more-btn"><i class="fab fa-github"></i> Inha-United Soccer on GitHub <i class="fas fa-arrow-right"></i></a>
+        <a href="https://github.com/Inha-united-soccer/RoboCup2026-CodeRelease" target="_blank" rel="noopener noreferrer" class="github-more-btn"><i class="fab fa-github"></i> RoboCup 2026 Code Release <i class="fas fa-arrow-right"></i></a>
       </div>
     </section>
     
